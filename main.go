@@ -4,6 +4,7 @@ import (
 	"flag"
 	"fmt"
 	"log"
+	"sort"
 	"strings"
 )
 
@@ -138,16 +139,44 @@ func convert(value float64, from, to string) (float64, error) {
 	}
 }
 
+// Show all supported units
+func showUnits() {
+	fmt.Println("=== Supported Units & Aliases ===")
+	categories := map[string][]string{}
+
+	for alias, std := range aliases {
+		categories[std] = append(categories[std], alias)
+	}
+
+	// Sort keys
+	var keys []string
+	for k := range categories {
+		keys = append(keys, k)
+	}
+	sort.Strings(keys)
+
+	for _, unit := range keys {
+		fmt.Printf("%-10s → %s\n", unit, strings.Join(categories[unit], ", "))
+	}
+}
+
 func main() {
 	// Define CLI flags
 	value := flag.Float64("value", 0, "numeric value to convert")
 	from := flag.String("from", "", "unit to convert from")
 	to := flag.String("to", "", "unit to convert to")
+	list := flag.Bool("list", false, "show all supported units and aliases")
 
 	flag.Parse()
 
+	// If user wants list, show and exit
+	if *list {
+		showUnits()
+		return
+	}
+
 	if *from == "" || *to == "" {
-		log.Fatal("You must provide both -from and -to units")
+		log.Fatal("You must provide both -from and -to units (or use -list to see options)")
 	}
 
 	result, err := convert(*value, *from, *to)
