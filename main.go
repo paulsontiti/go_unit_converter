@@ -1,6 +1,7 @@
 package main
 
 import (
+	"flag"
 	"fmt"
 	"log"
 	"strings"
@@ -40,28 +41,21 @@ func convert(value float64, from, to string) (float64, error) {
 }
 
 func main() {
-	fmt.Println("=== Go Unit Converter ===")
-	fmt.Println("Supported units: meters, feet, kg, pounds, celsius, fahrenheit")
+	// Define CLI flags
+	value := flag.Float64("value", 0, "numeric value to convert")
+	from := flag.String("from", "", "unit to convert from (meters, feet, kg, pounds, celsius, fahrenheit)")
+	to := flag.String("to", "", "unit to convert to (meters, feet, kg, pounds, celsius, fahrenheit)")
 
-	var value float64
-	var from, to string
+	flag.Parse()
 
-	fmt.Print("Enter value: ")
-	_, err := fmt.Scanln(&value)
-	if err != nil {
-		log.Fatal("Invalid input value")
+	if *from == "" || *to == "" {
+		log.Fatal("You must provide both -from and -to units")
 	}
 
-	fmt.Print("From unit: ")
-	fmt.Scanln(&from)
-
-	fmt.Print("To unit: ")
-	fmt.Scanln(&to)
-
-	result, err := convert(value, from, to)
+	result, err := convert(*value, *from, *to)
 	if err != nil {
 		log.Fatal(err)
 	}
 
-	fmt.Printf("%.2f %s = %.2f %s\n", value, from, result, to)
+	fmt.Printf("%.2f %s = %.2f %s\n", *value, *from, result, *to)
 }
