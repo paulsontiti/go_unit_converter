@@ -8,33 +8,72 @@ import (
 )
 
 // Conversion functions
-func metersToFeet(m float64) float64        { return m * 3.28084 }
-func feetToMeters(f float64) float64        { return f / 3.28084 }
-func kgToPounds(kg float64) float64         { return kg * 2.20462 }
-func poundsToKg(lb float64) float64         { return lb / 2.20462 }
+// Length
+func metersToFeet(m float64) float64 { return m * 3.28084 }
+func feetToMeters(f float64) float64 { return f / 3.28084 }
+
+// Weight
+func kgToPounds(kg float64) float64 { return kg * 2.20462 }
+func poundsToKg(lb float64) float64 { return lb / 2.20462 }
+
+// Temperature
 func celsiusToFahrenheit(c float64) float64 { return (c * 9 / 5) + 32 }
 func fahrenheitToCelsius(f float64) float64 { return (f - 32) * 5 / 9 }
+
+// Time
+func hoursToMinutes(h float64) float64 { return h * 60 }
+func minutesToHours(m float64) float64 { return m / 60 }
+
+// Speed
+func kmhToMph(kmh float64) float64 { return kmh * 0.621371 }
+func mphToKmh(mph float64) float64 { return mph / 0.621371 }
+
+// Storage
+func mbToGb(mb float64) float64 { return mb / 1024 }
+func gbToMb(gb float64) float64 { return gb * 1024 }
 
 // Converter function
 func convert(value float64, from, to string) (float64, error) {
 	from = strings.ToLower(from)
 	to = strings.ToLower(to)
 
-	caseText := from + "->" + to
-
-	switch caseText {
+	switch from + "->" + to {
+	// Length
 	case "meters->feet":
 		return metersToFeet(value), nil
 	case "feet->meters":
 		return feetToMeters(value), nil
+
+	// Weight
 	case "kg->pounds":
 		return kgToPounds(value), nil
 	case "pounds->kg":
 		return poundsToKg(value), nil
+
+	// Temperature
 	case "celsius->fahrenheit":
 		return celsiusToFahrenheit(value), nil
 	case "fahrenheit->celsius":
 		return fahrenheitToCelsius(value), nil
+
+	// Time
+	case "hours->minutes":
+		return hoursToMinutes(value), nil
+	case "minutes->hours":
+		return minutesToHours(value), nil
+
+	// Speed
+	case "kmh->mph":
+		return kmhToMph(value), nil
+	case "mph->kmh":
+		return mphToKmh(value), nil
+
+	// Storage
+	case "mb->gb":
+		return mbToGb(value), nil
+	case "gb->mb":
+		return gbToMb(value), nil
+
 	default:
 		return 0, fmt.Errorf("unsupported conversion: %s to %s", from, to)
 	}
@@ -43,8 +82,8 @@ func convert(value float64, from, to string) (float64, error) {
 func main() {
 	// Define CLI flags
 	value := flag.Float64("value", 0, "numeric value to convert")
-	from := flag.String("from", "", "unit to convert from (meters, feet, kg, pounds, celsius, fahrenheit)")
-	to := flag.String("to", "", "unit to convert to (meters, feet, kg, pounds, celsius, fahrenheit)")
+	from := flag.String("from", "", "unit to convert from")
+	to := flag.String("to", "", "unit to convert to")
 
 	flag.Parse()
 
