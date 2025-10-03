@@ -7,6 +7,65 @@ import (
 	"strings"
 )
 
+// Unit aliases map
+var aliases = map[string]string{
+	// Length
+	"m":      "meters",
+	"meter":  "meters",
+	"meters": "meters",
+	"ft":     "feet",
+	"foot":   "feet",
+	"feet":   "feet",
+
+	// Weight
+	"kg":        "kg",
+	"kilogram":  "kg",
+	"kilograms": "kg",
+	"lb":        "pounds",
+	"lbs":       "pounds",
+	"pound":     "pounds",
+	"pounds":    "pounds",
+
+	// Temperature
+	"c":          "celsius",
+	"celsius":    "celsius",
+	"f":          "fahrenheit",
+	"fahrenheit": "fahrenheit",
+
+	// Time
+	"h":       "hours",
+	"hr":      "hours",
+	"hrs":     "hours",
+	"hour":    "hours",
+	"hours":   "hours",
+	"min":     "minutes",
+	"mins":    "minutes",
+	"minute":  "minutes",
+	"minutes": "minutes",
+
+	// Speed
+	"kmh": "kmh",
+	"kph": "kmh",
+	"mph": "mph",
+
+	// Storage
+	"mb":        "mb",
+	"megabyte":  "mb",
+	"megabytes": "mb",
+	"gb":        "gb",
+	"gigabyte":  "gb",
+	"gigabytes": "gb",
+}
+
+// Normalize user input
+func normalize(unit string) string {
+	unit = strings.ToLower(unit)
+	if standard, ok := aliases[unit]; ok {
+		return standard
+	}
+	return unit // fallback if not found
+}
+
 // Conversion functions
 // Length
 func metersToFeet(m float64) float64 { return m * 3.28084 }
@@ -34,8 +93,8 @@ func gbToMb(gb float64) float64 { return gb * 1024 }
 
 // Converter function
 func convert(value float64, from, to string) (float64, error) {
-	from = strings.ToLower(from)
-	to = strings.ToLower(to)
+	from = normalize(from)
+	to = normalize(to)
 
 	switch from + "->" + to {
 	// Length
@@ -96,5 +155,5 @@ func main() {
 		log.Fatal(err)
 	}
 
-	fmt.Printf("%.2f %s = %.2f %s\n", *value, *from, result, *to)
+	fmt.Printf("%.2f %s = %.2f %s\n", *value, normalize(*from), result, normalize(*to))
 }
